@@ -1,6 +1,9 @@
 # AI Fake Email Detection
 
-An end-to-end machine learning and heuristic inspection system for detecting **spam, phishing, and spoofed emails**, complete with an interactive **Streamlit** dashboard.
+An end-to-end machine learning and heuristic inspection system for detecting **spam, phishing, and spoofed emails**, complete with an interactive **Streamlit** dashboard. 
+
+## Public Link Deployment (Render / Docker)
+https://fakemaildetector-ijmdl9g9m4umw6mxtudetz.streamlit.app/
 
 ## Project Structure
 
@@ -37,7 +40,3 @@ An end-to-end machine learning and heuristic inspection system for detecting **s
 # Or launch the Streamlit UI
 .\venv\Scripts\python.exe -m streamlit run app.py
 ```
-
-## Public Link Deployment (Render / Docker)
-
-Push this repo to GitHub (the `.gitignore` excludes `venv/` and the large raw corpus while keeping the trained `models/` directory), then deploy using `render.yaml` on [Render](https://render.com) (free Web Service) or any Docker host via `Dockerfile` to get a permanent public `https://...` URL.
