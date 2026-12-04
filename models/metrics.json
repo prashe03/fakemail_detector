@@ -1,0 +1,82 @@
+{
+  "best_model": "MultinomialNB",
+  "dataset": {
+    "rows_before_dedup": 3046,
+    "rows_after_dedup": 2857,
+    "train_rows": 2286,
+    "test_rows": 571,
+    "train_spam_count": 366,
+    "test_spam_count": 91
+  },
+  "benchmarks": {
+    "LogisticRegression": {
+      "cv_f1_mean": 0.9548,
+      "cv_roc_auc_mean": 0.9977,
+      "cv_pr_auc_mean": 0.9861,
+      "test": {
+        "accuracy": 0.9755,
+        "precision": 0.9326,
+        "recall": 0.9121,
+        "f1": 0.9222,
+        "roc_auc": 0.9973,
+        "pr_auc": 0.9855,
+        "confusion_matrix": [
+          [
+            474,
+            6
+          ],
+          [
+            8,
+            83
+          ]
+        ]
+      }
+    },
+    "CalibratedLinearSVM": {
+      "cv_f1_mean": 0.9666,
+      "cv_roc_auc_mean": 0.9991,
+      "cv_pr_auc_mean": 0.9948,
+      "test": {
+        "accuracy": 0.986,
+        "precision": 0.977,
+        "recall": 0.9341,
+        "f1": 0.9551,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9962,
+        "confusion_matrix": [
+          [
+            478,
+            2
+          ],
+          [
+            6,
+            85
+          ]
+        ]
+      }
+    },
+    "MultinomialNB": {
+      "cv_f1_mean": 0.9566,
+      "cv_roc_auc_mean": 0.997,
+      "cv_pr_auc_mean": 0.9907,
+      "test": {
+        "accuracy": 0.9877,
+        "precision": 0.9884,
+        "recall": 0.9341,
+        "f1": 0.9605,
+        "roc_auc": 0.999,
+        "pr_auc": 0.9952,
+        "confusion_matrix": [
+          [
+            479,
+            1
+          ],
+          [
+            6,
+            85
+          ]
+        ]
+      }
+    }
+  }
+}

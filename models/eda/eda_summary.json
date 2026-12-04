@@ -1,0 +1,120 @@
+{
+  "total_emails": 3048,
+  "class_counts": {
+    "ham": 2551,
+    "spam": 497
+  },
+  "exact_duplicate_subject_body": 172,
+  "html_rate_by_class": {
+    "ham": 0.0031,
+    "spam": 0.5111
+  },
+  "avg_url_count_by_class": {
+    "ham": 1.68,
+    "spam": 2.03
+  },
+  "median_char_length_by_class": {
+    "ham": 884.0,
+    "spam": 1124.0
+  },
+  "top_ham_terms": [
+    [
+      "list",
+      2150
+    ],
+    [
+      "lists",
+      1391
+    ],
+    [
+      "rpm",
+      1294
+    ],
+    [
+      "which",
+      1169
+    ],
+    [
+      "spamassassin",
+      1050
+    ],
+    [
+      "users",
+      975
+    ],
+    [
+      "people",
+      955
+    ],
+    [
+      "time",
+      954
+    ],
+    [
+      "wrote",
+      948
+    ],
+    [
+      "other",
+      945
+    ],
+    [
+      "listinfo",
+      931
+    ],
+    [
+      "don",
+      929
+    ]
+  ],
+  "top_spam_terms": [
+    [
+      "free",
+      744
+    ],
+    [
+      "money",
+      560
+    ],
+    [
+      "mail",
+      470
+    ],
+    [
+      "please",
+      461
+    ],
+    [
+      "click",
+      410
+    ],
+    [
+      "list",
+      401
+    ],
+    [
+      "people",
+      393
+    ],
+    [
+      "business",
+      386
+    ],
+    [
+      "time",
+      363
+    ],
+    [
+      "information",
+      355
+    ],
+    [
+      "make",
+      347
+    ],
+    [
+      "report",
+      339
+    ]
+  ]
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeMail Detector — Check If an Email Is Real or Fake</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <span class="brand-text">FakeMail <span class="accent">Detector</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#scanner">Check Email</a>
+        <a href="#recent-section">Recent Checks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Is That Email Real or Fake?</h1>
+        <p class="hero-sub">
+          Paste any email message below — or drop an <code>.eml</code> file — to get an instant
+          safety check in plain English.
+        </p>
+      </div>
+    </section>
+
+    <section id="scanner" class="container scanner-grid">
+      <!-- Left: Simple Input Card -->
+      <div class="card input-card">
+        <div class="card-header">
+          <h2>1. Paste or Upload Email</h2>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-mode="paste">Paste Email</button>
+            <button type="button" class="tab-btn" data-mode="upload">Upload .eml</button>
+          </div>
+        </div>
+
+        <form id="analyze-form">
+          <div id="paste-pane">
+            <div class="field">
+              <div class="field-top-row">
+                <label for="raw-email">Email Text (paste the whole email or just the message)</label>
+                <button type="button" id="paste-clipboard-btn" class="ghost-btn">
+                  📋 Paste from Clipboard
+                </button>
+              </div>
+              <textarea
+                id="raw-email"
+                rows="10"
+                placeholder="Paste the email here...&#10;&#10;Tip: You can include From: or Subject: lines at the top, or just paste the message text."
+              ></textarea>
+            </div>
+
+            <details id="extra-fields" class="headers-accordion">
+              <summary>Add Subject or Sender Email Separately (Optional)</summary>
+              <div class="headers-grid">
+                <div class="field">
+                  <label for="subject">Subject</label>
+                  <input id="subject" type="text" placeholder="e.g. Action required on your account" />
+                </div>
+                <div class="field">
+                  <label for="from-header">From Address</label>
+                  <input id="from-header" type="text" placeholder="support@company.com" />
+                </div>
+                <div class="field">
+                  <label for="reply-to-header">Reply-To Address</label>
+                  <input id="reply-to-header" type="text" placeholder="other@domain.example" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div id="upload-pane" class="hidden">
+            <label for="eml-file" id="drop-zone" class="drop-zone">
+              <input id="eml-file" type="file" accept=".eml,.txt" hidden />
+              <div class="drop-icon">📩</div>
+              <div class="drop-title">Drop your <code>.eml</code> file here or click to choose</div>
+              <div id="file-name-label" class="drop-sub">Scans automatically as soon as you select a file</div>
+            </label>
+          </div>
+
+          <div id="error-banner" class="error-banner hidden"></div>
+
+          <button id="submit-btn" type="submit" class="primary-btn">
+            <span id="submit-text">Check If Real or Fake</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Plain-English Results Card -->
+      <div id="result-card" class="card result-card">
+        <div class="card-header">
+          <h2>2. Safety Result</h2>
+          <span id="verdict-badge" class="verdict-badge neutral">Waiting for Email</span>
+        </div>
+
+        <div id="result-placeholder" class="placeholder-state">
+          <div class="placeholder-icon">🛡️</div>
+          <p>
+            Paste an email or upload an <code>.eml</code> file on the left, then click
+            <strong>Check If Real or Fake</strong> to see your result here.
+          </p>
+        </div>
+
+        <div id="result-content" class="hidden">
+          <div id="verdict-banner" class="verdict-banner low">
+            <div class="verdict-banner-title" id="verdict-title">Likely Real (Safe)</div>
+            <p class="verdict-banner-advice" id="verdict-advice"></p>
+          </div>
+
+          <div class="score-hero">
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 120 120" class="gauge-svg">
+                <circle class="gauge-track" cx="60" cy="60" r="50" />
+                <circle id="gauge-fill" class="gauge-fill" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="gauge-center">
+                <span id="prob-value" class="prob-value">0%</span>
+                <span class="prob-label">Fake Risk</span>
+              </div>
+            </div>
+            <div class="score-meta">
+              <div class="meta-row">
+                <span class="meta-k">Result</span>
+                <strong id="pred-text">—</strong>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Risk Level</span>
+                <strong id="risk-text">—</strong>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Links Found</span>
+                <strong id="url-count-text">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-block">
+            <h3>🚩 Warning Signs Found</h3>
+            <ul id="red-flags-list" class="flag-list"></ul>
+          </div>
+
+          <div id="urls-block" class="report-block hidden">
+            <h3>🔗 Links Inside This Email</h3>
+            <div id="urls-list" class="url-chips"></div>
+          </div>
+
+          <div class="report-block signals-columns">
+            <div>
+              <h4>Clues Suggesting Fake</h4>
+              <ul id="spam-terms-list" class="term-list"></ul>
+            </div>
+            <div>
+              <h4>Clues Suggesting Real</h4>
+              <ul id="ham-terms-list" class="term-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Checks (Local Browser History) -->
+    <section id="recent-section" class="container section-block hidden">
+      <div class="recent-header">
+        <div>
+          <h2>Recent Checks</h2>
+          <p>Saved locally in your browser so you can revisit previous scans.</p>
+        </div>
+        <button type="button" id="clear-history-btn" class="ghost-btn">Clear History</button>
+      </div>
+      <div id="recent-list" class="recent-grid"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
