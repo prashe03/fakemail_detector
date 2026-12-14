@@ -2,9 +2,6 @@
 
 An end-to-end machine learning and heuristic inspection system for detecting **spam, phishing, and spoofed emails**, complete with an interactive **Streamlit** dashboard. 
 
-## Public Link Deployment (Render / Docker)
-https://fakemaildetector-ijmdl9g9m4umw6mxtudetz.streamlit.app/
-
 ## Project Structure
 
 - `dataset/easy_ham/` & `dataset/spam/` — Raw email corpus
